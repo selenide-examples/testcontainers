@@ -3,7 +3,6 @@ package org.selenide.examples;
 import org.testcontainers.utility.DockerImageName;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThanOrEqual;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byTagAndText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
@@ -29,7 +28,7 @@ public class Abi {
 
   public static void showUsersByTag(String tag, int expectedMinimumUsersCount) {
     $("#user-tags").$(byTagAndText("a", tag)).click();
-    $$("#selenide-users .user").filter(visible)
+    $$("#selenide-users .user-card:not([hidden])")
       .shouldHave(sizeGreaterThanOrEqual(expectedMinimumUsersCount));
   }
 }

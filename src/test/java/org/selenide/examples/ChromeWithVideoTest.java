@@ -40,8 +40,8 @@ public class ChromeWithVideoTest {
   @Test
   public void showSelenideUsers() {
     open("https://selenide.org/users.html");
-    $("h3").shouldHave(text("Selenide users"));
-    $$("#user-tags .tag").shouldHave(sizeGreaterThan(10));
+    $("h1").shouldHave(text("Who uses Selenide"));
+    $$("#user-tags a").shouldHave(sizeGreaterThan(10));
 
     showUsersByTag("usa", 20);
     showUsersByTag("europe", 16);
